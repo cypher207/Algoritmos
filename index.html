@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Em Busca da Cidade Perdida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo Minimalista (Preto e Branco) */
+        :root {
+            --cor-fundo: #FFFFFF;
+            --cor-texto: #000000;
+            --cor-botao-fundo: #000000;
+            --cor-botao-texto: #FFFFFF;
+            --cor-borda: #000000;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-family: "Bai Jamjuree", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        main {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .passo {
+            display: none;
+        }
+
+        .passo.ativo {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            /* Filtro para deixar as imagens em preto e branco */
+            filter: grayscale(100%);
+            border: 1px solid #eee;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .botoes {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        button {
+            background-color: var(--cor-botao-fundo);
+            color: var(--cor-botao-texto);
+            font-family: "Bai Jamjuree", sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid var(--cor-borda);
+            padding: 14px 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 320px;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- Passo 0: O Início -->
+        <div class="passo ativo" id="passo-0">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Um caminho misterioso numa floresta escura, em preto e branco.">
+            <p>Dentro de um livro antigo, descubro uma carta sobre uma cidade perdida. A carta oferece pistas e decido seguir a jornada.</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="1">Começar no Rio de Janeiro</button>
+                <button class="btn-proximo" data-proximo="2">Começar em Pernambuco</button>
+            </div>
+        </div>
+
+        <!-- Passo 1: Rio de Janeiro -->
+        <div class="passo" id="passo-1">
+            <p>Você começa sua jornada no Rio de Janeiro, subindo o Pico da Tijuca ao amanhecer para encontrar a primeira pista.</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="3">Procurar a pista no topo</button>
+                <button class="btn-proximo" data-proximo="4">Desistir e voltar para casa</button>
+            </div>
+        </div>
+
+        <!-- Passo 2: Pernambuco -->
+        <div class="passo" id="passo-2">
+            <p>Em Pernambuco, você visita a histórica cidade de Olinda. A carta indica que a próxima pista está em um ponto turístico. Por onde começar?</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="5">Investigar as igrejas antigas</button>
+                <button class="btn-proximo" data-proximo="6">Explorar as praias próximas</button>
+            </div>
+        </div>
+
+        <!-- Passo 3: Pista no Pico -->
+        <div class="passo" id="passo-3">
+            <p>No topo do Pico da Tijuca, você encontra uma antiga inscrição apontando que a próxima pista está localizada no Amazonas.</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="7">Seguir para o Amazonas</button>
+            </div>
+        </div>
+
+        <!-- Passo 4: Fim da Aventura -->
+        <div class="passo" id="passo-4">
+            <img src="https://images.unsplash.com/photo-1455577436039-a03544335a01?auto=format&fit=crop&w=800&q=80" alt="Uma estrada de campo vazia que se estende ao longe, em preto e branco.">
+            <p>Você decide que a aventura é grande demais e volta para casa, mas sempre se pergunta o que teria encontrado.</p>
+        </div>
+
+        <!-- Passo 5: Pista em Olinda -->
+        <div class="passo" id="passo-5">
+            <p>Nas igrejas de Olinda, você descobre um mapa antigo escondido atrás de um altar, apontando que a próxima pista está no Amazonas.</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="7">Viajar para o Amazonas</button>
+            </div>
+        </div>
+
+        <!-- Passo 6: Beco sem saída -->
+        <div class="passo" id="passo-6">
+            <p>Explorando as praias, você encontra uma caverna escondida, mas ela leva a um beco sem saída.</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="8">Voltar e explorar as igrejas</button>
+            </div>
+        </div>
+
+        <!-- Passo 7: Amazonas -->
+        <div class="passo" id="passo-7">
+            <p>No Amazonas, a busca se intensifica. Você se depara com um rio que se divide em dois. Qual caminho seguir?</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="9">Seguir pelo rio à esquerda</button>
+                <button class="btn-proximo" data-proximo="10">Seguir pelo rio à direita</button>
+            </div>
+        </div>
+
+        <!-- Passo 8: De volta às igrejas -->
+        <div class="passo" id="passo-8">
+            <p>De volta às igrejas, você finalmente encontra o mapa antigo. Agora, para o Amazonas!</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="7">Seguir para o Amazonas</button>
+            </div>
+        </div>
+
+        <!-- Passo 9: O rio certo -->
+        <div class="passo" id="passo-9">
+            <p>O rio à esquerda leva você a uma cachoeira escondida com inscrições antigas que revelam a entrada da cidade perdida.</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="11">Explorar a cidade perdida</button>
+            </div>
+        </div>
+
+        <!-- Passo 10: O rio errado -->
+        <div class="passo" id="passo-10">
+            <p>O rio à direita termina em uma área pantanosa. Apesar de belas vistas, não há sinais da cidade perdida aqui.</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="12">Retornar e tentar o outro rio</button>
+            </div>
+        </div>
+
+        <!-- Passo 11: A Cidade Perdida -->
+        <div class="passo" id="passo-11">
+            <img src="https://images.unsplash.com/photo-1576064971558-8608f0290f84?auto=format&fit=crop&w=800&q=80" alt="Ruínas antigas de uma cidade perdida, cobertas pela vegetação, em preto e branco.">
+            <p>Dentro da cidade perdida, você descobre tesouros inimagináveis e decide se dedicar a estudar e preservar este lugar. Fim.</p>
+        </div>
+
+        <!-- Passo 12: Retorno -->
+        <div class="passo" id="passo-12">
+            <p>Retornando e escolhendo o rio à esquerda, você finalmente encontra a cachoeira escondida e as inscrições que levam à cidade perdida.</p>
+            <div class="botoes">
+                <button class="btn-proximo" data-proximo="11">Explorar a cidade perdida</button>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Script para navegação da aventura
+        const avanca = document.querySelectorAll('.btn-proximo');
+
+        avanca.forEach(button => {
+            button.addEventListener('click', function() {
+                const atual = document.querySelector('.ativo');
+                const proximoPasso = 'passo-' + this.getAttribute('data-proximo');
+
+                if (atual) {
+                    atual.classList.remove('ativo');
+                }
+                
+                const proximoElemento = document.getElementById(proximoPasso);
+                if (proximoElemento) {
+                    proximoElemento.classList.add('ativo');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
